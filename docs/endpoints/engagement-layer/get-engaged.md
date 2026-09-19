@@ -3,6 +3,12 @@
 What this creator engaged with, newest first. Each row carries the engaged post and its
 author card (authors are auto-registered as lightweight creators).
 
+"Newest first" means by `engaged_at`, falling back to the post's own date and only
+then to the scan time, with `id` breaking ties so paging stays stable. Outbound rows
+are collected from an endpoint that carries timestamps, so `engaged_at` is populated
+throughout; the fallbacks exist for rows that also appear via an inbound post scan.
+See [Get Engagers](./get-engagers) for why inbound reactions have no date.
+
 ## Endpoint
 
 `GET /v1/creators/:id/engaged`

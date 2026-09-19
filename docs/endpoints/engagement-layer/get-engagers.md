@@ -19,7 +19,7 @@ Required. `X-API-Key`. Your team must hold an audience subscription for the crea
 | `page` | int | default 1 |
 | `limit` | int | default 50, max 100 |
 | `action_type` | `reaction` \| `comment` | filter |
-| `since` | unix seconds | only edges seen after |
+| `since` | unix seconds | only people who **engaged** after this moment, using `last_activity_at` below |
 
 ## Response
 
@@ -31,8 +31,32 @@ Required. `X-API-Key`. Your team must hold an audience subscription for the crea
     "linkedin_url": "…", "linkedin_username": "janedoe", "profile_photo": "…",
     "enriched": false,
     "engagements": 5, "reactions": 3, "comments": 2, "times_seen": 8,
-    "first_seen_at": "2026-07-30T…", "last_seen_at": "2026-07-31T…"
+    "first_seen_at": "2026-07-30T…", "last_seen_at": "2026-07-31T…",
+    "last_engaged_at": "2026-07-29T…",
+    "last_activity_at": "2026-07-29T…",
+    "last_activity_at_exact": true
   }],
   "meta": { "page": 1, "limit": 50, "total": 158 }
 }
 ```
+
+## Which date to show
+
+Four timestamps ship per engager, and only two of them describe the person.
+
+| Field | Meaning |
+| --- | --- |
+| `last_activity_at` | **Use this one.** When they last engaged, as precisely as we can tell. |
+| `last_activity_at_exact` | `true` — the value above is the real engagement moment. `false` — it is a lower bound, see below. |
+| `last_engaged_at` | The exact moment, or `null` when we have none. |
+| `first_seen_at` / `last_seen_at` | When **our scan** first and last saw the edge. Not the person's activity. Useful for debugging coverage, misleading in a UI. |
+
+**Why a lower bound exists.** LinkedIn's post-reactions listing carries no timestamp
+— only who reacted and with what. Comments do carry one. So a reaction found by an
+inbound scan has no exact date, and `last_activity_at` falls back to the date of the
+post itself: a reaction cannot predate the post it sits on. Outbound data
+([`/engaged`](./get-engaged)) comes from a different endpoint that does carry
+timestamps, so it is always exact.
+
+`last_activity_at_exact` is `true` only when an exact timestamp is strictly newer
+than every lower bound for that person. A tie counts as inexact.
