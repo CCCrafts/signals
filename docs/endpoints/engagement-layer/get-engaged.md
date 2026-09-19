@@ -4,10 +4,13 @@ What this creator engaged with, newest first. Each row carries the engaged post 
 author card (authors are auto-registered as lightweight creators).
 
 "Newest first" means by `engaged_at`, falling back to the post's own date and only
-then to the scan time, with `id` breaking ties so paging stays stable. Outbound rows
-are collected from an endpoint that carries timestamps, so `engaged_at` is populated
-throughout; the fallbacks exist for rows that also appear via an inbound post scan.
-See [Get Engagers](./get-engagers) for why inbound reactions have no date.
+then to the scan time, with `id` breaking ties so paging stays stable.
+
+`engaged_at` can be `null`. The outbound person scan does supply exact timestamps,
+but the engagement graph is shared: an edge first discovered by an **inbound** post
+scan appears here too, and LinkedIn's post-reactions listing carries no timestamp.
+Treat the post's date as the lower bound on those rows — a reaction cannot predate
+its post. See [Get Engagers](./get-engagers).
 
 ## Endpoint
 

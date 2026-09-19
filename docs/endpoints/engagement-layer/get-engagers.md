@@ -54,9 +54,12 @@ Four timestamps ship per engager, and only two of them describe the person.
 **Why a lower bound exists.** LinkedIn's post-reactions listing carries no timestamp
 — only who reacted and with what. Comments do carry one. So a reaction found by an
 inbound scan has no exact date, and `last_activity_at` falls back to the date of the
-post itself: a reaction cannot predate the post it sits on. Outbound data
-([`/engaged`](./get-engaged)) comes from a different endpoint that does carry
-timestamps, so it is always exact.
+post itself: a reaction cannot predate the post it sits on.
+
+The graph is shared between directions, so [`/engaged`](./get-engaged) is not exempt
+either: an edge discovered by an inbound post scan appears in the outbound view of
+the person who made it, still undated. Only the outbound person-scan path supplies
+exact reaction timestamps.
 
 `last_activity_at_exact` is `true` only when an exact timestamp is strictly newer
 than every lower bound for that person. A tie counts as inexact.
