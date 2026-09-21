@@ -66,6 +66,7 @@ export default defineConfig({
         items: [
           { text: 'List Lists', link: '/endpoints/lists/list-lists' },
           { text: 'Get List', link: '/endpoints/lists/get-list' },
+          { text: 'List Engagement (batch)', link: '/endpoints/lists/list-engagement' },
           { text: 'Create List', link: '/endpoints/lists/create-list' },
           { text: 'Update List', link: '/endpoints/lists/update-list' },
           { text: 'Delete List', link: '/endpoints/lists/delete-list' },
@@ -201,6 +202,7 @@ export default defineConfig({
           { text: 'Overview', link: '/endpoints/engagement-layer/' },
           { text: 'Get Engagers (inbound)', link: '/endpoints/engagement-layer/get-engagers' },
           { text: 'Get Engaged (outbound)', link: '/endpoints/engagement-layer/get-engaged' },
+          { text: 'List Engagement (batch)', link: '/endpoints/lists/list-engagement' },
           { text: 'Request Scan', link: '/endpoints/engagement-layer/request-scan' },
           { text: 'Poll Scan Job', link: '/endpoints/engagement-layer/poll-scan' },
           { text: 'Subscribe (keep-fresh)', link: '/endpoints/engagement-layer/subscribe' },

@@ -16,6 +16,7 @@ items. Partner service-account keys are allowed (team-owned data, unlike `/v1/en
 | [`GET /v1/engagement/scan/:job_id`](./poll-scan) | Poll a scan job |
 | [`POST /v1/creators/:id/engagement/subscribe`](./subscribe) | Standing keep-fresh subscription |
 | [`GET /v1/creators/:id/engagement/coverage`](./get-coverage) | Freshness/completeness rollup |
+| [`GET /v1/lists/:id/engagement`](../lists/list-engagement) | **Batch**: every edge for a whole list, keyset-paged |
 
 ## Billing model
 
