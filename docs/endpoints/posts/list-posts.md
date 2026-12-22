@@ -91,7 +91,7 @@ curl "https://api.signals.actor/v1/posts?virality_band_oerall=viral" -H "X-API-K
       "created_at": 1746489650,
       "is_repost": 0,
       "linkedin_url": "https://www.linkedin.com/posts/...",
-      "linkedin_urn": "urn:li:activity:...",
+      "linkedin_urn": "urn:li:share:...",
       "virality_tier_overall": "viral",
       "virality_tier_likes": "strong",
       "virality_tier_comments": "above_average",
@@ -127,6 +127,7 @@ curl "https://api.signals.actor/v1/posts?virality_band_oerall=viral" -H "X-API-K
 ### Field notes
 
 - `text_preview`: truncated post body. The full `posts.text` is **not** returned by the list endpoint — use [`GET /v1/posts/:id`](get-post.md) to retrieve it.
+- `linkedin_urn`: the URN to address comments and reactions to. It can be `urn:li:share:…`, `urn:li:ugcPost:…` or `urn:li:activity:…`, and its number can differ from the activity id in `linkedin_url`. Prefer share/ugcPost: LinkedIn can reject a comment sent to an activity URN, always so when the underlying post is a `ugcPost`. Posts stored before 2026-12-22 mostly carry an activity URN, and a post's URN can change to a share/ugcPost one when it is scraped again, so use `id` as the stable key.
 - `creator_ai_tags`: JSON-encoded string array (e.g. `"[\"AI\",\"Marketing\"]"`). Parse with `JSON.parse()` before use.
 - `virality_status`: `'analyzed'` or `'pending'`, derived from `posts.virality_checked_at`. When `pending`, all four `virality_tier_*` fields are `null` because no analysis has run yet — this is **not** the same as a tier of "below threshold". When `analyzed`, the tier fields are authoritative; `null` means the post fell below the threshold for that dimension.
 - `virality_tier_*`: one of `above_average`, `strong`, `viral`, `exceptional`, or `null`.

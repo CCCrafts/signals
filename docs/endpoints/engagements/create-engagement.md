@@ -24,7 +24,7 @@ Required. `X-API-Key` header. Scoped to the key's **owning user** — every row 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | account_key | string | Yes | Which of your accounts engaged (e.g. `sergey`, `ccc`) |
-| post_urn | string | Yes | LinkedIn activity URN |
+| post_urn | string | Yes | LinkedIn URN of the post: `urn:li:share:…`, `urn:li:ugcPost:…` or `urn:li:activity:…`. Pass the post's `linkedin_urn` as returned by the posts endpoints |
 | status | string | Yes | `sent`, `failed`, or `skipped` |
 | action_type | string | No | Engagement type (default `reaction`) |
 | reaction_type | string | No | Free-form (≤50 chars); standard LinkedIn set: `LIKE`, `PRAISE`, `EMPATHY`, `INTEREST`, `APPRECIATION`, `ENTERTAINMENT` |
@@ -88,4 +88,5 @@ curl -X POST "https://api.signals.actor/v1/engagements" \
 
 - `failed` and `skipped` rows are exempt from de-duplication so retries can always be logged.
 - `post_id` must be the internal deterministic id (`creatorId_postId`); passing a raw LinkedIn id makes [Get Last Touch](/endpoints/engagements/get-last-touch)'s `posts_since` fall back to the touch timestamp.
+- De-duplication compares `post_urn` as an exact string: the same post logged under an activity URN and under a share/ugcPost URN gives two rows.
 - `reaction_type` is stored verbatim; the six standard values keep the admin UI's emoji labels consistent.
